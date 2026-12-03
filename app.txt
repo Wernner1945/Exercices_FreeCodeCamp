@@ -1,0 +1,73 @@
+
+"Ejercicio 4 de noviembre"
+
+from re import search
+from string import ascii_lowercase, ascii_uppercase
+
+def verify(message, key, signature):
+    k1 = list(ascii_lowercase)
+    k2 = list(ascii_uppercase)
+
+    s1 = sum(k1.index(message[i]) + 1 if search(r"[a-z]", message[i]) else len(k2) + k2.index(message[i]) + 1 if search(r"[A-Z]",message[i]) else 0 for i in range(len(message)))
+    
+    s2 = sum(k1.index(key[i]) + 1 if search(r"[a-z]", key[i]) else len(k2) + k2.index(key[i]) + 1 if search(r"[A-Z]",key[i]) else 0 for i in range(len(key)))
+    
+    return s1 + s2 == signature
+
+
+"Ejercicio 4 de noviembre"
+
+def image_search(images, term):
+    return [img for img in images if img[:len(term)].lower() == term.lower()]
+#print(
+#image_search(["Sunset.jpg", "Beach.png", "sunflower.jpeg"], "sun"))
+
+
+
+"Ejercicio 3 de noviembre"
+
+import re
+
+def count_words(sentence):
+    patron = r'[a-zA-Z]'
+
+    k = len(sentence.split())
+    print(k)
+
+#count_words("Complete the challenge in JavaScript and Python.")
+
+
+"Ejercicio 2 de noviembre"
+from math import ceil
+
+def infected(days):
+    cant = 1
+    for i in range(1,days+1):
+        cant *= 2
+        if i % 3 == 0:
+            p = ceil(cant * 0.20)
+            cant -= p
+
+    return cant
+
+import re
+
+def spookify(boo):
+    list_string = [i for i in boo]
+    sw = True
+    for i in range(len(list_string)):
+        char = list_string[i]
+        if char == "-" or char == "_":
+            char = "~"
+        else:
+            if sw:
+                char = char.upper()
+                sw = False
+            else:
+                char = char.lower()
+                sw = True
+        list_string[i] = char
+    return ''.join(list_string)
+
+
+spookify("Spooky_Case")
